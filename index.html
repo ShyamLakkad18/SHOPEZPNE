@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">ShopZone</div>
+
+  <nav class="nav-links" id="navLinks">
+    <span class="nav-item active" onclick="filterCategory('all',this)">All</span>
+    <span class="nav-item" onclick="filterCategory('mobile',this)">Mobiles</span>
+    <span class="nav-item" onclick="filterCategory('women',this)">Women</span>
+    <span class="nav-item" onclick="openOrders()">Orders</span>
+  </nav>
+
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button onclick="toggleDark()">🌙</button>
+    <button onclick="openAuth()">Login</button>
+    <div class="cart-btn" onclick="openCart()">
+      🛒 <span id="cartCount">0</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Smart Shopping Starts Here</h1>
+  <p>Best Deals • Premium Products • Fast Delivery</p>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+    <span class="search-icon">🔍</span>
+  </div>
+</section>
+<!-- FILTER SECTION -->
+<section style="text-align:center; padding:20px;">
+
+  ⭐ Rating:
+  <select onchange="filterRating(this.value)">
+    <option value="0">All</option>
+    <option value="4">4★ & Above</option>
+    <option value="4.5">4.5★ & Above</option>
+  </select>
+
+  <br><br>
+
+  💰 Max Price: ₹<span id="priceValue">100000</span><br>
+  <input type="range" min="500" max="100000" value="100000"
+         oninput="priceValue.innerText=this.value"
+         onchange="filterPrice(this.value)">
+
+  <br><br>
+
+  <button onclick="openWishlist()">❤️ Wishlist</button>
+  <button onclick="openAdmin()">🛍️ Admin Panel</button>
+
+</section>
+
+
+<!-- PREMIUM ADS -->
+<section class="ads-slider">
+  <div class="ads-track">
+    <div class="ad">
+      <img src="https://images.unsplash.com/photo-1520975922284-5d6a6c7a0a0a">
+      <div class="ad-text">
+        <h2>Luxury Women Collection</h2>
+        <p>Flat 40% Off</p>
+      </div>
+    </div>
+    <div class="ad">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15cf70489">
+      <div class="ad-text">
+        <h2>New Fashion Arrival</h2>
+        <p>Trending Styles 2026</p>
+      </div>
+    </div>
+    <div class="ad">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
+      <div class="ad-text">
+        <h2>Premium Ethnic Wear</h2>
+        <p>Limited Edition</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products"></section>
+
+<!-- CART -->
+<div id="cartBox" class="cart-box">
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <p>Total ₹<span id="cartTotal">0</span></p>
+    <button onclick="openCheckout()">Checkout</button>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkoutPage" class="full-page">
+  <h2>Premium Checkout</h2>
+  <input id="custName" placeholder="Full Name">
+  <input id="custAddress" placeholder="Address">
+  <button onclick="placeOrder()">Place Order</button>
+  <button onclick="closeCheckout()">Back</button>
+</div>
+
+<!-- ORDER HISTORY -->
+<div id="ordersPage" class="full-page">
+  <h2>Order History</h2>
+  <div id="ordersList"></div>
+  <button onclick="closeOrders()">Close</button>
+</div>
+
+<!-- LOGIN -->
+<div id="authPage" class="auth-modal">
+  <div class="auth-box">
+    <h2>Welcome Back</h2>
+    <input id="authUser" placeholder="Username">
+    <input id="authPass" type="password" placeholder="Password">
+    <button class="auth-btn" onclick="login()">Login</button>
+    <button class="auth-btn alt" onclick="signup()">Signup</button>
+    <span class="close-auth" onclick="closeAuth()">×</span>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="productDetailModal" class="product-modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeProductModal()">×</span>
+    <img id="modalImg">
+    <h2 id="modalName"></h2>
+    <p id="modalDesc"></p>
+    <div class="price" id="modalPrice"></div>
+    <div id="modalRating"></div>
+
+    <div class="qty-box">
+      <button onclick="changeQty(-1)">−</button>
+      <span id="modalQty">1</span>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+
+    <button class="add-cart" onclick="addToCartModal()">Add to Cart</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
